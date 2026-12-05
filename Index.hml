@@ -1,0 +1,607 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seminario de Preparación para el Templo | La Casa del Señor</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes de Google: Cinzel para títulos reverentes e Inter para lectura limpia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        temple: {
+                            blue: '#1E3A5F',
+                            blueDark: '#132640',
+                            gold: '#C5A059',
+                            goldLight: '#E5C885',
+                            goldBg: '#FBF8F1',
+                            warmGray: '#F5F4F0',
+                            stone: '#E8E6DF'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 25px -5px rgba(30, 58, 95, 0.06), 0 8px 10px -6px rgba(30, 58, 95, 0.04)',
+                        'gold': '0 4px 14px 0 rgba(197, 160, 89, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-temple-warmGray text-slate-800 antialiased min-h-screen flex flex-col selection:bg-temple-gold/30 selection:text-temple-blue">
+
+    <!-- Contenedor Principal (Optimizado para lectura en móvil y escritorio) -->
+    <div class="max-w-xl mx-auto w-full flex-1 flex flex-col px-4 py-6 sm:py-10">
+        
+        <!-- Cabecera Reverente y Luminosa -->
+        <header class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-temple-stone/80 text-center relative overflow-hidden mb-6">
+            <!-- Halo luminoso sutil en el fondo -->
+            <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 bg-gradient-to-b from-temple-gold/15 to-transparent rounded-full blur-2xl pointer-events-none"></div>
+            
+            <!-- Ícono SVG Estilizado de un Templo SUD -->
+            <div class="relative mx-auto w-24 h-28 mb-4 flex items-center justify-center">
+                <svg viewBox="0 0 120 140" class="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ícono del Templo SUD">
+                    <!-- Resplandor detrás de la aguja central -->
+                    <circle cx="60" cy="42" r="34" fill="#FBF8F1" />
+                    <circle cx="60" cy="42" r="26" stroke="#C5A059" stroke-width="0.75" stroke-dasharray="2 3" opacity="0.7"/>
+                    
+                    <!-- Aguja Central Principal -->
+                    <path d="M56 36L60 12L64 36H56Z" fill="#C5A059"/>
+                    <rect x="55" y="36" width="10" height="22" rx="1" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.8"/>
+                    <!-- Detalle ventana central superior -->
+                    <path d="M58.5 42C58.5 40.8 61.5 40.8 61.5 42V50H58.5V42Z" fill="#C5A059"/>
+                    
+                    <!-- Agujas Laterales Izquierda y Derecha -->
+                    <path d="M35 50L38 30L41 50H35Z" fill="#C5A059"/>
+                    <rect x="34" y="50" width="8" height="20" rx="1" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.8"/>
+                    <line x1="38" y1="54" x2="38" y2="64" stroke="#1E3A5F" stroke-width="1.3" stroke-linecap="round"/>
+
+                    <path d="M79 50L82 30L85 50H79Z" fill="#C5A059"/>
+                    <rect x="78" y="50" width="8" height="20" rx="1" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.8"/>
+                    <line x1="82" y1="54" x2="82" y2="64" stroke="#1E3A5F" stroke-width="1.3" stroke-linecap="round"/>
+
+                    <!-- Cuerpo Central del Templo -->
+                    <rect x="46" y="58" width="28" height="58" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2"/>
+                    <!-- Cornisa Dorada -->
+                    <line x1="44" y1="58" x2="76" y2="58" stroke="#C5A059" stroke-width="2.5" stroke-linecap="round"/>
+                    
+                    <!-- Ventanales Arqueados Centrales -->
+                    <path d="M53 72C53 69 57 69 57 72V86H53V72Z" fill="#1E3A5F" fill-opacity="0.12" stroke="#1E3A5F" stroke-width="1.4"/>
+                    <path d="M63 72C63 69 67 69 67 72V86H63V72Z" fill="#1E3A5F" fill-opacity="0.12" stroke="#1E3A5F" stroke-width="1.4"/>
+                    
+                    <!-- Alas Laterales del Templo -->
+                    <rect x="24" y="70" width="22" height="46" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2"/>
+                    <rect x="74" y="70" width="22" height="46" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2"/>
+                    
+                    <!-- Ventanas Alas Laterales -->
+                    <rect x="31" y="79" width="3.5" height="11" rx="1.5" fill="#1E3A5F" fill-opacity="0.15" stroke="#1E3A5F" stroke-width="1.2"/>
+                    <rect x="31" y="96" width="3.5" height="11" rx="1.5" fill="#1E3A5F" fill-opacity="0.15" stroke="#1E3A5F" stroke-width="1.2"/>
+                    
+                    <rect x="85.5" y="79" width="3.5" height="11" rx="1.5" fill="#1E3A5F" fill-opacity="0.15" stroke="#1E3A5F" stroke-width="1.2"/>
+                    <rect x="85.5" y="96" width="3.5" height="11" rx="1.5" fill="#1E3A5F" fill-opacity="0.15" stroke="#1E3A5F" stroke-width="1.2"/>
+
+                    <!-- Entrada / Puerta Principal -->
+                    <path d="M55 116V102C55 99.2 65 99.2 65 102V116H55Z" fill="#C5A059" fill-opacity="0.25" stroke="#1E3A5F" stroke-width="1.8"/>
+                    <line x1="60" y1="100" x2="60" y2="116" stroke="#1E3A5F" stroke-width="1.2"/>
+
+                    <!-- Escalinata y Base -->
+                    <rect x="18" y="116" width="84" height="4" rx="1" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.8"/>
+                    <rect x="12" y="120" width="96" height="5" rx="1.5" fill="#C5A059"/>
+                </svg>
+            </div>
+
+            <!-- Inscripción superior -->
+            <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-temple-gold mb-1.5">
+                Santidad al Señor
+            </p>
+            
+            <!-- Título Principal -->
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold text-temple-blue leading-tight mb-2">
+                Seminario de Preparación para el Templo
+            </h1>
+            
+            <!-- Subtítulo Inspirador -->
+            <p class="text-sm sm:text-base text-slate-600 font-normal max-w-md mx-auto leading-relaxed">
+                La Casa del Señor • Un camino de luz, convenios y eternidad
+            </p>
+        </header>
+
+        <!-- Barra de Progreso y Controles de Edición -->
+        <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-soft border border-temple-stone/80 mb-6">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tu progreso espiritual</span>
+                    <div class="flex items-baseline gap-2">
+                        <span id="progress-text" class="text-lg font-bold text-temple-blue">0 de 6</span>
+                        <span class="text-xs text-slate-500">sesiones completadas</span>
+                    </div>
+                </div>
+                
+                <!-- Botón discreto para Modo Edición -->
+                <button id="toggle-edit-btn" type="button" onclick="toggleEditMode()" 
+                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-temple-blue bg-temple-warmGray hover:bg-temple-stone/70 active:scale-95 transition-all border border-temple-stone"
+                    title="Personalizar nombres de las sesiones">
+                    <svg id="edit-icon" class="w-3.5 h-3.5 text-temple-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                    </svg>
+                    <span id="edit-btn-label">Editar títulos</span>
+                </button>
+            </div>
+
+            <!-- Barra Visual de Progreso -->
+            <div class="w-full h-3 bg-temple-warmGray rounded-full overflow-hidden p-0.5 border border-temple-stone/60">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-temple-blue via-temple-blue to-temple-gold rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+            </div>
+            
+            <!-- Mensaje motivacional dinámico al completar -->
+            <p id="completion-message" class="hidden mt-3 text-xs text-center font-medium text-temple-blue bg-temple-goldBg border border-temple-gold/30 rounded-xl py-2 px-3">
+                ¡Felicidades! Has completado todas las sesiones de preparación para entrar a la Casa del Señor.
+            </p>
+        </section>
+
+        <!-- Aviso de Modo Edición (Visible solo cuando está activo) -->
+        <div id="edit-banner" class="hidden bg-temple-goldBg border border-temple-gold/50 rounded-2xl p-3.5 mb-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 text-xs text-temple-blue">
+                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-temple-gold/20 flex items-center justify-center text-temple-gold font-bold">✎</span>
+                <p><strong>Modo edición activo:</strong> Personaliza el título o tema de cada sesión antes de compartir.</p>
+            </div>
+            <button type="button" onclick="resetTitles()" class="text-[11px] font-semibold text-slate-500 hover:text-temple-blue underline whitespace-nowrap">
+                Restaurar
+            </button>
+        </div>
+
+        <!-- Listado de Sesiones / Formularios (1 al 6) -->
+        <main class="space-y-3.5 mb-8" id="sessions-container">
+            <!-- Las tarjetas se renderizan dinámicamente con JavaScript -->
+        </main>
+
+        <!-- Sección para Compartir por WhatsApp -->
+        <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-temple-stone/80 mb-6">
+            <div class="text-center mb-4">
+                <h2 class="font-serif text-base sm:text-lg font-bold text-temple-blue">Compartir Seminario</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Envía la invitación y los enlaces directamente a tu grupo o clase</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Botón Principal de WhatsApp -->
+                <button type="button" onclick="shareOnWhatsApp()" 
+                    class="w-full py-3.5 px-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.98] text-white font-semibold text-sm shadow-md shadow-[#25D366]/20 flex items-center justify-center gap-2.5 transition-all">
+                    <!-- Ícono SVG de WhatsApp -->
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                    </svg>
+                    <span>Compartir por WhatsApp</span>
+                </button>
+
+                <!-- Botón Secundario: Copiar Mensaje Formateado -->
+                <button type="button" onclick="copyWhatsAppMessage()" 
+                    class="w-full py-3.5 px-4 rounded-2xl bg-temple-blue hover:bg-temple-blueDark active:scale-[0.98] text-white font-semibold text-sm shadow-md shadow-temple-blue/15 flex items-center justify-center gap-2 transition-all">
+                    <svg class="w-4 h-4 text-temple-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                    </svg>
+                    <span>Copiar mensaje</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Pie de página inspirador -->
+        <footer class="mt-auto text-center pb-4">
+            <p class="text-xs italic text-slate-500 max-w-sm mx-auto leading-relaxed">
+                "Organizaos; preparad todo lo que fuere necesario; y estableced una casa, sí, una casa de oración, una casa de ayuno, una casa de fe, una casa de instrucción, una casa de gloria, una casa de orden, una casa de Dios."
+            </p>
+            <p class="text-[11px] font-semibold text-temple-gold mt-1">Doctrina y Convenios 88:119</p>
+        </footer>
+    </div>
+
+    <!-- Notificación Toast Flotante (Reemplazo elegante de alert) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="bg-temple-blueDark text-white px-5 py-3 rounded-2xl shadow-xl border border-temple-gold/40 flex items-center gap-2.5 text-sm font-medium whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-temple-gold"></span>
+            <span id="toast-message">Mensaje copiado al portapapeles</span>
+        </div>
+    </div>
+
+    <!-- Lógica de la Aplicación -->
+    <script>
+        // Datos iniciales exactos con los 6 enlaces proporcionados
+        const DEFAULT_SESSIONS = [
+            {
+                id: 1,
+                title: "Sesión 1",
+                subtitle: "Cuestionario y preparación inicial",
+                url: "https://docs.google.com/forms/d/e/1FAIpQLSf2odN-73GxgW0dUNTUcGQF28BzSFlwbx4iw2tWV2ccaLY_SQ/viewform?usp=header"
+            },
+            {
+                id: 2,
+                title: "Sesión 2",
+                subtitle: "El propósito de los templos y convenios",
+                url: "https://docs.google.com/forms/d/e/1FAIpQLSfzuWlByY8VfJcRpbQmO_qTfCeJ5veJMVQPlG6OYW8J_D0_WA/viewform?usp=header"
+            },
+            {
+                id: 3,
+                title: "Sesión 3",
+                subtitle: "La preparación espiritual y dignidad",
+                url: "https://docs.google.com/forms/d/e/1FAIpQLSez3KhlqP1M_fYm2YPAjGCaC-GUM-KJqQIcmJWM49zI71F41Q/viewform?usp=header"
+            },
+            {
+                id: 4,
+                title: "Sesión 4",
+                subtitle: "Las ordenanzas sagradas de la Casa del Señor",
+                url: "https://docs.google.com/forms/d/e/1FAIpQLSdV_4ZqiXz7kKTu-Cc5srY3YWyJTYCcKeqGDhXTaC6L5aGUGw/viewform?usp=publish-editor"
+            },
+            {
+                id: 5,
+                title: "Sesión 5",
+                subtitle: "La obra vicaria y la historia familiar",
+                url: "https://docs.google.com/forms/d/e/1FAIpQLSdel8iKEKdiIDGWbxSHHndZ_r6PpV0ArIuK1PM06KutCsLKWA/viewform?usp=publish-editor"
+            },
+            {
+                id: 6,
+                title: "Sesión 6",
+                subtitle: "Evaluación final y compromiso eterno",
+                url: "https://forms.gle/DzYxSLe5if7h2MGD7"
+            }
+        ];
+
+        // Claves para almacenamiento local (localStorage)
+        const STORAGE_PROGRESS_KEY = 'sud_temple_seminar_progress_v1';
+        const STORAGE_TITLES_KEY = 'sud_temple_seminar_titles_v1';
+
+        // Estado de la aplicación
+        let completedIds = [];
+        let customSessions = [];
+        let isEditMode = false;
+        let toastTimeout = null;
+
+        /**
+         * Inicializa el estado cargando datos guardados en localStorage
+         */
+        function initApp() {
+            try {
+                const savedProgress = localStorage.getItem(STORAGE_PROGRESS_KEY);
+                if (savedProgress) {
+                    completedIds = JSON.parse(savedProgress);
+                }
+            } catch (e) {
+                console.warn("No se pudo leer el progreso guardado:", e);
+                completedIds = [];
+            }
+
+            try {
+                const savedTitles = localStorage.getItem(STORAGE_TITLES_KEY);
+                if (savedTitles) {
+                    const parsed = JSON.parse(savedTitles);
+                    // Combinar títulos guardados asegurando que las URLs originales se mantengan intactas
+                    customSessions = DEFAULT_SESSIONS.map(def => {
+                        const found = parsed.find(p => p.id === def.id);
+                        return found ? { ...def, title: found.title, subtitle: found.subtitle } : { ...def };
+                    });
+                } else {
+                    customSessions = DEFAULT_SESSIONS.map(s => ({ ...s }));
+                }
+            } catch (e) {
+                console.warn("No se pudieron leer los títulos personalizados:", e);
+                customSessions = DEFAULT_SESSIONS.map(s => ({ ...s }));
+            }
+
+            renderSessions();
+            updateProgressUI();
+        }
+
+        /**
+         * Renderiza las tarjetas de las 6 sesiones
+         */
+        function renderSessions() {
+            const container = document.getElementById('sessions-container');
+            container.innerHTML = '';
+
+            customSessions.forEach((session) => {
+                const isCompleted = completedIds.includes(session.id);
+
+                const card = document.createElement('article');
+                card.className = `group bg-white rounded-2xl p-4 sm:p-5 border transition-all duration-200 shadow-soft ${
+                    isCompleted 
+                        ? 'border-temple-gold/70 bg-gradient-to-r from-white to-temple-goldBg/60' 
+                        : 'border-temple-stone/80 hover:border-temple-blue/30'
+                }`;
+
+                if (isEditMode) {
+                    // Vista en Modo Edición
+                    card.innerHTML = `
+                        <div class="flex items-start gap-3.5">
+                            <div class="flex-shrink-0 w-9 h-9 rounded-xl bg-temple-blue text-white font-serif font-bold text-sm flex items-center justify-center mt-1">
+                                ${session.id}
+                            </div>
+                            <div class="flex-1 space-y-2.5">
+                                <div>
+                                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Título de la clase ${session.id}</label>
+                                    <input type="text" 
+                                        value="${escapeHtml(session.title)}" 
+                                        oninput="updateSessionField(${session.id}, 'title', this.value)"
+                                        placeholder="Ej. Sesión ${session.id}: El Plan de Salvación"
+                                        class="w-full px-3 py-2 text-sm font-semibold text-temple-blue bg-temple-warmGray/70 border border-temple-stone rounded-xl focus:outline-none focus:border-temple-gold focus:bg-white transition-colors" />
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Descripción o fecha (opcional)</label>
+                                    <input type="text" 
+                                        value="${escapeHtml(session.subtitle)}" 
+                                        oninput="updateSessionField(${session.id}, 'subtitle', this.value)"
+                                        placeholder="Ej. Domingo 10:00 AM • Salón Cultural"
+                                        class="w-full px-3 py-1.5 text-xs text-slate-600 bg-temple-warmGray/70 border border-temple-stone rounded-xl focus:outline-none focus:border-temple-gold focus:bg-white transition-colors" />
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // Vista Normal Interactiva
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between gap-3">
+                            <!-- Izquierda: Checkbox de progreso y detalles -->
+                            <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                                <!-- Botón Check circular accesible -->
+                                <button type="button" 
+                                    onclick="toggleSessionComplete(${session.id})"
+                                    aria-label="Marcar ${escapeHtml(session.title)} como completada"
+                                    class="flex-shrink-0 w-10 h-10 rounded-full border-2 flex items-center justify-center transition-all active:scale-90 ${
+                                        isCompleted 
+                                            ? 'bg-temple-gold border-temple-gold text-white shadow-gold' 
+                                            : 'border-slate-300 bg-temple-warmGray/50 text-transparent hover:border-temple-gold'
+                                    }">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </button>
+
+                                <!-- Textos de la sesión -->
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-2 mb-0.5">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${
+                                            isCompleted 
+                                                ? 'bg-temple-gold/20 text-temple-blue' 
+                                                : 'bg-temple-blue/10 text-temple-blue'
+                                        }">
+                                            Clase ${session.id}
+                                        </span>
+                                        ${isCompleted ? '<span class="text-[11px] font-medium text-temple-gold">✓ Completada</span>' : ''}
+                                    </div>
+                                    <h3 class="font-semibold text-base text-temple-blue truncate ${isCompleted ? 'line-through decoration-temple-gold/60 opacity-85' : ''}">
+                                        ${escapeHtml(session.title)}
+                                    </h3>
+                                    ${session.subtitle ? `<p class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(session.subtitle)}</p>` : ''}
+                                </div>
+                            </div>
+
+                            <!-- Derecha: Botón para abrir formulario -->
+                            <a href="${session.url}" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="flex-shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all active:scale-95 ${
+                                    isCompleted
+                                        ? 'bg-white text-temple-blue border border-temple-stone hover:bg-temple-warmGray'
+                                        : 'bg-temple-blue text-white hover:bg-temple-blueDark shadow-sm'
+                                }">
+                                <span>Abrir</span>
+                                <svg class="w-3.5 h-3.5 opacity-85" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    `;
+                }
+
+                container.appendChild(card);
+            });
+        }
+
+        /**
+         * Alterna el estado completado de una sesión y guarda en localStorage
+         */
+        function toggleSessionComplete(id) {
+            const index = completedIds.indexOf(id);
+            if (index > -1) {
+                completedIds.splice(index, 1);
+            } else {
+                completedIds.push(id);
+                showToast(`¡${customSessions.find(s => s.id === id)?.title || 'Sesión'} marcada como completada!`);
+            }
+
+            try {
+                localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(completedIds));
+            } catch (e) {
+                console.warn("No se pudo guardar el progreso:", e);
+            }
+
+            renderSessions();
+            updateProgressUI();
+        }
+
+        /**
+         * Actualiza la barra visual y textos de progreso
+         */
+        function updateProgressUI() {
+            const total = customSessions.length;
+            const count = completedIds.length;
+            const percentage = Math.round((count / total) * 100);
+
+            document.getElementById('progress-text').textContent = `${count} de ${total}`;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+
+            const completionMsg = document.getElementById('completion-message');
+            if (count === total) {
+                completionMsg.classList.remove('hidden');
+            } else {
+                completionMsg.classList.add('hidden');
+            }
+        }
+
+        /**
+         * Activa o desactiva el modo edición de títulos
+         */
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const btnLabel = document.getElementById('edit-btn-label');
+            const toggleBtn = document.getElementById('toggle-edit-btn');
+            const editBanner = document.getElementById('edit-banner');
+
+            if (isEditMode) {
+                btnLabel.textContent = 'Listo';
+                toggleBtn.classList.remove('bg-temple-warmGray', 'text-temple-blue');
+                toggleBtn.classList.add('bg-temple-gold', 'text-white', 'border-temple-gold');
+                editBanner.classList.remove('hidden');
+            } else {
+                btnLabel.textContent = 'Editar títulos';
+                toggleBtn.classList.add('bg-temple-warmGray', 'text-temple-blue');
+                toggleBtn.classList.remove('bg-temple-gold', 'text-white', 'border-temple-gold');
+                editBanner.classList.add('hidden');
+                showToast('Cambios guardados localmente');
+            }
+
+            renderSessions();
+        }
+
+        /**
+         * Actualiza el título o subtítulo de una sesión y guarda en localStorage
+         */
+        function updateSessionField(id, field, value) {
+            const session = customSessions.find(s => s.id === id);
+            if (session) {
+                session[field] = value;
+                try {
+                    localStorage.setItem(STORAGE_TITLES_KEY, JSON.stringify(customSessions));
+                } catch (e) {
+                    console.warn("No se pudieron guardar los títulos:", e);
+                }
+            }
+        }
+
+        /**
+         * Restaura los títulos predeterminados
+         */
+        function resetTitles() {
+            customSessions = DEFAULT_SESSIONS.map(s => ({ ...s }));
+            try {
+                localStorage.removeItem(STORAGE_TITLES_KEY);
+            } catch (e) {}
+            renderSessions();
+            showToast('Títulos originales restaurados');
+        }
+
+        /**
+         * Construye el texto formateado ideal para WhatsApp con los títulos actuales y enlaces
+         */
+        function buildWhatsAppMessage() {
+            const lines = [
+                "🏛️ *SEMINARIO DE PREPARACIÓN PARA EL TEMPLO* ✨",
+                "_La Casa del Señor • Un camino de luz, convenios y eternidad_",
+                "",
+                "¡Hola! Te comparto los enlaces de las sesiones de nuestro seminario de preparación:",
+                ""
+            ];
+
+            customSessions.forEach(session => {
+                const titleClean = session.title.trim() || `Sesión ${session.id}`;
+                const subClean = session.subtitle.trim() ? ` (${session.subtitle.trim()})` : "";
+                lines.push(`*${session.id}. ${titleClean}*${subClean}`);
+                lines.push(`🔗 ${session.url}`);
+                lines.push("");
+            });
+
+            // Si la página está alojada en una URL web válida (http/https), agregar también el enlace de la app
+            const currentUrl = window.location.href;
+            if (currentUrl.startsWith('http://') || currentUrl.startsWith('https://')) {
+                lines.push("📱 *Abre la guía interactiva aquí:*");
+                lines.push(currentUrl);
+            }
+
+            return lines.join("\n").trim();
+        }
+
+        /**
+         * Abre WhatsApp con el mensaje prellenado
+         */
+        function shareOnWhatsApp() {
+            const message = buildWhatsAppMessage();
+            const encodedText = encodeURIComponent(message);
+            const whatsappUrl = `https://api.whatsapp.com/send?text=${encodedText}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        /**
+         * Copia el mensaje formateado al portapapeles usando un método compatible con iframes y móviles
+         */
+        function copyWhatsAppMessage() {
+            const message = buildWhatsAppMessage();
+            
+            const textArea = document.createElement("textarea");
+            textArea.value = message;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            textArea.style.top = "0";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast('¡Invitación lista para pegar en WhatsApp!');
+                } else {
+                    showToast('No se pudo copiar automáticamente');
+                }
+            } catch (err) {
+                showToast('Error al copiar el mensaje');
+            }
+
+            document.body.removeChild(textArea);
+        }
+
+        /**
+         * Muestra una notificación emergente suave (Toast)
+         */
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.textContent = text;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3000);
+        }
+
+        /**
+         * Escapa caracteres HTML para evitar inyección de código en entradas editables
+         */
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Iniciar aplicación al cargar el DOM
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
+```
